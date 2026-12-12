@@ -23,6 +23,8 @@ Contraseña de todas: `Demo1234!`
 
 También puedes crear cuentas nuevas desde **Crear cuenta**.
 
+Contraseña: Demo1234!
+
 ## Recorrido sugerido (flujo principal)
 1. Ingresa como `alvaro@…` → **Panel**: animales, avisos de urgencia.
 2. **+** → publica una solicitud (normal o urgente).

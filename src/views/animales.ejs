@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <form class="field" role="search" action="/animales" method="get">
+        <label class="field__label" for="buscar">Buscar</label>
+        <input class="input" id="buscar" name="q" type="search" placeholder="Buscar por nombre..." autocomplete="off" maxlength="60" value="<%= q %>">
+        <button class="sr-only" type="submit">Buscar</button>
+      </form>
+      <% if (animals.length === 0) { %>
+      <div class="card card--stack">
+        <p class="card__text"><%= q ? 'No encontramos animales con ese nombre.' : 'Aún no has registrado animales.' %></p>
+        <a class="btn btn--primary" href="/animales/nuevo">Agregar animal</a>
+      </div>
+      <% } else { %>
+      <ul class="card-list">
+        <% animals.forEach(function (a) { %>
+        <li>
+          <a class="card card--link" href="/animales/<%= a.id %>/historial">
+            <span class="avatar avatar--sm" aria-hidden="true"></span>
+            <span class="animal__info">
+              <span class="animal__name"><%= a.name %></span>
+              <span class="animal__meta"><%= kindLabel(a.kind) %> · <%= placeLabel(a.location, a.place_detail) %></span>
+            </span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <% }) %>
+      </ul>
+      <% } %>
+    </div>
+<%- include('partials/foot') %>

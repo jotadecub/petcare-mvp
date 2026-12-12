@@ -1,0 +1,14 @@
+      <fieldset class="field">
+        <legend class="field__label">Soy:</legend>
+        <div class="chips">
+          <label class="chip">
+            <input class="chip__input" type="radio" name="role" value="dueno" <%= values.role !== 'veterinario' ? 'checked' : '' %>>
+            <span class="chip__label">Dueño / Ganadero</span>
+          </label>
+          <label class="chip">
+            <input class="chip__input" type="radio" name="role" value="veterinario" <%= values.role === 'veterinario' ? 'checked' : '' %>>
+            <span class="chip__label">Veterinario</span>
+          </label>
+        </div>
+        <%- include('field-error', { errors, name: 'role' }) %>
+      </fieldset>

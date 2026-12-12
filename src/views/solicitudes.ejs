@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <% if (requests.length === 0) { %>
+      <div class="card card--stack">
+        <p class="card__text">Aún no has publicado solicitudes.</p>
+        <a class="btn btn--primary" href="/solicitudes/nueva">Publicar solicitud</a>
+      </div>
+      <% } else { %>
+      <ul class="card-list">
+        <% requests.forEach(function (r) { %>
+        <li>
+          <a class="card card--link" href="/solicitudes/<%= r.id %>">
+            <span class="animal__info">
+              <span class="card__head">
+                <span class="animal__name"><%= animalTitle(r.animal_name, r.animal_kind) %></span>
+                <span class="tag <%= r.urgency === 'urgente' ? 'tag--urgent' : 'tag--normal' %>"><%= r.urgency === 'urgente' ? 'Urgente' : 'Normal' %></span>
+              </span>
+              <span class="animal__meta"><%= r.reason %></span>
+              <span class="animal__meta"><%= statusLabel(r.status) %> · <%= r.status === 'abierta' ? plural(r.n_proposals, 'propuesta', 'propuestas') : r.status === 'asignada' ? 'veterinario asignado' : 'registrada en el historial' %> · <%= relDay(r.created_at) %></span>
+            </span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <% }) %>
+      </ul>
+      <% } %>
+    </div>
+<%- include('partials/foot') %>

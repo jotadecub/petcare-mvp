@@ -1,0 +1,18 @@
+<%- include('partials/head', { back: null, navAction: null, containerClass: '' }) %>
+    <form class="form" action="/ingresar" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2 class="title-h2">Iniciar sesión</h2>
+      <% if (error) { %><p class="alert alert--urgent" role="alert"><%= error %></p><% } %>
+      <div class="field">
+        <label class="field__label" for="correo">Correo electrónico</label>
+        <input class="input" id="correo" name="email" type="email" placeholder="nombre@correo.com" autocomplete="email" inputmode="email" required value="<%= values.email || '' %>">
+      </div>
+      <div class="field">
+        <label class="field__label" for="clave">Contraseña</label>
+        <input class="input" id="clave" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <div><button class="btn btn--primary" type="submit">Ingresar</button></div>
+      <p class="divider" aria-hidden="true">— o —</p>
+      <div><a class="btn btn--secondary" href="/registro">Crear una cuenta nueva</a></div>
+    </form>
+<%- include('partials/foot') %>

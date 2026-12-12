@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <section class="card card--stack" aria-label="Solicitud">
+        <h2 class="card__title"><%= animalTitle(request.animal_name, request.animal_kind) %></h2>
+        <p class="card__text"><%= request.reason %></p>
+        <p class="card__meta"><%= fmtWhen(request.proposed_at) %> · <%= modeLabel(request.mode) %> · <%= placeLabel(request.animal_location, request.animal_place) %></p>
+      </section>
+      <form class="form" action="/veterinario/solicitudes/<%= request.id %>/atender" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <h2 class="title-h2">Registrar atención</h2>
+        <div class="field">
+          <label class="field__label" for="resumen">¿Qué encontraste y qué hiciste?</label>
+          <textarea class="input<%= errors.summary ? ' input--error' : '' %>" id="resumen" name="summary" rows="3" maxlength="500" placeholder="Ej: Consulta por decaimiento. Cuadro leve de parásitos." required><%= values.summary || '' %></textarea>
+          <%- include('partials/field-error', { errors, name: 'summary' }) %>
+        </div>
+        <div class="field">
+          <label class="field__label" for="tratamiento">Tratamiento o recomendación (opcional)</label>
+          <textarea class="input<%= errors.treatment ? ' input--error' : '' %>" id="tratamiento" name="treatment" rows="2" maxlength="500" placeholder="Ej: Desparasitación; control en 15 días."><%= values.treatment || '' %></textarea>
+          <%- include('partials/field-error', { errors, name: 'treatment' }) %>
+        </div>
+        <div><button class="btn btn--primary" type="submit">Guardar en el historial</button></div>
+      </form>
+    </div>
+<%- include('partials/foot') %>

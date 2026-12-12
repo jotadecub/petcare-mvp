@@ -1,0 +1,57 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <section class="card card--stack" aria-label="Tu solicitud">
+        <div class="card__head">
+          <h2 class="card__title"><%= animalTitle(request.animal_name, request.animal_kind) %></h2>
+          <span class="tag <%= request.urgency === 'urgente' ? 'tag--urgent' : 'tag--normal' %>"><%= request.urgency === 'urgente' ? 'Urgente' : 'Normal' %></span>
+        </div>
+        <p class="card__text"><%= request.reason %></p>
+        <p class="card__meta"><%= placeLabel(request.animal_location, request.animal_place) %> · <%= statusLabel(request.status) %></p>
+      </section>
+
+      <% if (accepted) { %>
+      <section class="stack stack--sm" aria-labelledby="t-asignado">
+        <h2 class="title-h3" id="t-asignado"><%= request.status === 'atendida' ? 'Atendida por' : 'Veterinario asignado' %></h2>
+        <article class="card card--stack">
+          <h3 class="card__title"><%= accepted.vet_name %></h3>
+          <p class="card__date"><%= fmtWhen(accepted.proposed_at) %></p>
+          <p class="card__meta"><%= modeLabel(accepted.mode) %> · <%= accepted.vet_email %></p>
+          <% if (accepted.message) { %><p class="card__text"><%= accepted.message %></p><% } %>
+          <% if (request.status === 'atendida') { %>
+          <a class="btn btn--secondary" href="/animales/<%= request.animal_id %>/historial">Ver historial</a>
+          <% } %>
+        </article>
+      </section>
+      <% } %>
+
+      <% const others = proposals.filter(function (p) { return !accepted || p.id !== accepted.id; }); %>
+      <% if (others.length > 0 || !accepted) { %>
+      <section class="stack stack--sm" aria-labelledby="t-propuestas">
+        <h2 class="title-h3" id="t-propuestas"><%= accepted ? 'Otras propuestas' : 'Propuestas recibidas' %></h2>
+        <% if (others.length === 0) { %>
+        <p class="caption">Aún no hay propuestas. Te avisaremos aquí cuando un veterinario responda.</p>
+        <% } else { %>
+        <ul class="card-list">
+          <% others.forEach(function (p) { %>
+          <li>
+            <article class="card card--stack">
+              <h3 class="card__title"><%= p.vet_name %></h3>
+              <p class="card__text">Propone: <%= fmtWhen(p.proposed_at) %></p>
+              <p class="card__meta"><%= modeLabel(p.mode) %><%= p.status === 'rechazada' ? ' · No elegida' : '' %></p>
+              <% if (p.message) { %><p class="card__text"><%= p.message %></p><% } %>
+              <% if (request.status === 'abierta' && p.status === 'pendiente') { %>
+              <form action="/solicitudes/<%= request.id %>/propuestas/<%= p.id %>/aceptar" method="post">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn--primary" type="submit" aria-label="Aceptar la propuesta de <%= p.vet_name %>">Aceptar</button>
+              </form>
+              <% } %>
+            </article>
+          </li>
+          <% }) %>
+        </ul>
+        <% if (request.status === 'abierta') { %><p class="caption">Esperando más propuestas...</p><% } %>
+        <% } %>
+      </section>
+      <% } %>
+    </div>
+<%- include('partials/foot') %>

@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+    <% if (animals.length === 0) { %>
+    <div class="card card--stack">
+      <p class="card__text">Primero registra el animal para el que necesitas atención.</p>
+      <a class="btn btn--primary" href="/animales/nuevo">Agregar animal</a>
+    </div>
+    <% } else { %>
+    <form class="form" action="/solicitudes" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2 class="title-h2">Publicar solicitud</h2>
+      <div class="field">
+        <label class="field__label" for="animal">Animal</label>
+        <select class="input" id="animal" name="animal_id" required>
+          <% animals.forEach(function (a) { %>
+          <option value="<%= a.id %>" <%= String(values.animal_id) === String(a.id) ? 'selected' : '' %>><%= a.name %> (<%= kindLabel(a.kind).toLowerCase() %>)</option>
+          <% }) %>
+        </select>
+        <%- include('partials/field-error', { errors, name: 'animal_id' }) %>
+      </div>
+      <div class="field">
+        <label class="field__label" for="motivo">Motivo de la atención</label>
+        <textarea class="input<%= errors.reason ? ' input--error' : '' %>" id="motivo" name="reason" rows="2" maxlength="500" placeholder="Ej: lleva dos días sin comer bien y decaído..." required><%= values.reason || '' %></textarea>
+        <%- include('partials/field-error', { errors, name: 'reason' }) %>
+      </div>
+      <fieldset class="field">
+        <legend class="field__label">Urgencia</legend>
+        <div class="chips">
+          <label class="tag-option">
+            <input class="tag-option__input" type="radio" name="urgency" value="normal" <%= values.urgency !== 'urgente' ? 'checked' : '' %>>
+            <span class="tag tag--normal">Normal</span>
+          </label>
+          <label class="tag-option">
+            <input class="tag-option__input" type="radio" name="urgency" value="urgente" <%= values.urgency === 'urgente' ? 'checked' : '' %>>
+            <span class="tag tag--urgent">Urgente</span>
+          </label>
+        </div>
+        <%- include('partials/field-error', { errors, name: 'urgency' }) %>
+      </fieldset>
+      <div><button class="btn btn--primary" type="submit">Publicar solicitud</button></div>
+    </form>
+    <% } %>
+<%- include('partials/foot') %>

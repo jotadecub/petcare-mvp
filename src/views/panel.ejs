@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <% if (urgentWithoutProposals > 0) { %>
+      <a class="alert alert--urgent" href="/solicitudes">Tienes <%= plural(urgentWithoutProposals, 'solicitud urgente', 'solicitudes urgentes') %> sin propuestas</a>
+      <% } %>
+      <% if (withProposals > 0) { %>
+      <a class="alert alert--info" href="/solicitudes">Tienes <%= plural(withProposals, 'solicitud con propuestas', 'solicitudes con propuestas') %> por revisar</a>
+      <% } %>
+
+      <section class="stack stack--sm" aria-labelledby="titulo-animales">
+        <h2 class="title-h3" id="titulo-animales">Mis animales y solicitudes</h2>
+        <% if (animals.length === 0) { %>
+        <div class="card card--stack">
+          <p class="card__text">Aún no has registrado animales. Agrega el primero para poder pedir atención.</p>
+          <a class="btn btn--primary" href="/animales/nuevo">Agregar animal</a>
+        </div>
+        <% } else { %>
+        <ul class="card-list">
+          <% animals.forEach(function (a) { %>
+          <li>
+            <a class="card card--link" href="/animales/<%= a.id %>/historial">
+              <span class="avatar" aria-hidden="true"></span>
+              <span class="animal__info">
+                <span class="animal__name"><%= animalTitle(a.name, a.kind) %></span>
+                <span class="animal__meta"><%= a.active ? plural(a.active, 'solicitud en curso', 'solicitudes en curso') : 'Sin solicitudes activas' %></span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <% }) %>
+        </ul>
+        <p><a class="link" href="/animales">Ver todos mis animales →</a> &nbsp; <a class="link" href="/solicitudes">Mis solicitudes →</a></p>
+        <% } %>
+      </section>
+    </div>
+  <% if (animals.length > 0) { %>
+  <a class="fab" href="/solicitudes/nueva" aria-label="Nueva solicitud"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+  <% } %>
+<%- include('partials/foot') %>

@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <section class="card card--stack" aria-label="Solicitud">
+        <div class="card__head">
+          <h2 class="card__title"><%= animalTitle(request.animal_name, request.animal_kind) %></h2>
+          <span class="tag <%= request.urgency === 'urgente' ? 'tag--urgent' : 'tag--normal' %>"><%= request.urgency === 'urgente' ? 'Urgente' : 'Normal' %></span>
+        </div>
+        <p class="card__text"><%= request.reason %></p>
+        <p class="card__meta"><%= placeLabel(request.animal_location, request.animal_place) %></p>
+      </section>
+      <form class="form" action="/veterinario/solicitudes/<%= request.id %>/proponer" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <h2 class="title-h2">Tu propuesta</h2>
+        <div class="field">
+          <label class="field__label" for="fecha">Fecha y hora</label>
+          <input class="input<%= errors.proposed_at ? ' input--error' : '' %>" id="fecha" name="proposed_at" type="datetime-local" min="<%= minDate %>" required value="<%= values.proposed_at || '' %>">
+          <p class="field__hint">Hora de Cimitarra. Toca el ícono del calendario para elegir día y hora.</p>
+          <%- include('partials/field-error', { errors, name: 'proposed_at' }) %>
+        </div>
+        <fieldset class="field">
+          <legend class="field__label">¿Dónde atenderás?</legend>
+          <div class="chips">
+            <% Object.keys(MODES).forEach(function (m) { %>
+            <label class="chip">
+              <input class="chip__input" type="radio" name="mode" value="<%= m %>" <%= values.mode === m ? 'checked' : '' %>>
+              <span class="chip__label"><%= MODES[m] %></span>
+            </label>
+            <% }) %>
+          </div>
+          <%- include('partials/field-error', { errors, name: 'mode' }) %>
+        </fieldset>
+        <div class="field">
+          <label class="field__label" for="mensaje">Mensaje para el dueño (opcional)</label>
+          <textarea class="input<%= errors.message ? ' input--error' : '' %>" id="mensaje" name="message" rows="2" maxlength="300" placeholder="Ej: llevo vacunas y suero; el costo se acuerda en la visita."><%= values.message || '' %></textarea>
+          <%- include('partials/field-error', { errors, name: 'message' }) %>
+        </div>
+        <div><button class="btn btn--primary" type="submit">Enviar propuesta</button></div>
+      </form>
+    </div>
+<%- include('partials/foot') %>

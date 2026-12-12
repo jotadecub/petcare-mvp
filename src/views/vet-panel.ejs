@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <% if (assigned.length > 0) { %>
+      <section class="stack stack--sm" aria-labelledby="t-asignadas">
+        <h2 class="title-h3" id="t-asignadas">Por atender</h2>
+        <ul class="card-list">
+          <% assigned.forEach(function (r) { %>
+          <li>
+            <article class="card card--stack">
+              <div class="card__head">
+                <h3 class="card__title"><%= animalTitle(r.animal_name, r.animal_kind) %></h3>
+                <% if (r.urgency === 'urgente') { %><span class="tag tag--urgent">Urgente</span><% } %>
+              </div>
+              <p class="card__date"><%= fmtWhen(r.proposed_at) %> · <%= modeLabel(r.mode) %></p>
+              <p class="card__text"><%= r.reason %></p>
+              <p class="card__meta"><%= placeLabel(r.animal_location, r.animal_place) %> · <%= r.owner_name %> (<%= r.owner_email %>)</p>
+              <a class="btn btn--primary" href="/veterinario/solicitudes/<%= r.id %>/atender" aria-label="Registrar atención de <%= r.animal_name %>">Registrar atención</a>
+            </article>
+          </li>
+          <% }) %>
+        </ul>
+      </section>
+      <% } %>
+
+      <section class="stack stack--sm" aria-labelledby="t-abiertas">
+        <h2 class="title-h3" id="t-abiertas">Solicitudes abiertas</h2>
+        <% if (open.length === 0) { %>
+        <p class="caption">No hay solicitudes abiertas por ahora.</p>
+        <% } else { %>
+        <ul class="card-list">
+          <% open.forEach(function (r) { %>
+          <li>
+            <article class="card card--stack">
+              <div class="card__head">
+                <h3 class="card__title"><%= animalTitle(r.animal_name, r.animal_kind) %></h3>
+                <span class="tag <%= r.urgency === 'urgente' ? 'tag--urgent' : 'tag--normal' %>"><%= r.urgency === 'urgente' ? 'Urgente' : 'Normal' %></span>
+              </div>
+              <p class="card__text"><%= r.reason %></p>
+              <p class="card__meta"><%= r.animal_place || placeLabel(r.animal_location, '') %> · <%= relDay(r.created_at) %></p>
+              <% if (r.my_proposed_at) { %>
+              <p class="card__date">Propusiste: <%= fmtWhen(r.my_proposed_at) %></p>
+              <% } else { %>
+              <a class="btn btn--secondary" href="/veterinario/solicitudes/<%= r.id %>/proponer" aria-label="Proponer fecha para <%= r.animal_name %>">Proponer fecha</a>
+              <% } %>
+            </article>
+          </li>
+          <% }) %>
+        </ul>
+        <% } %>
+      </section>
+      <p><a class="link" href="/veterinario/resumen">Ver resumen de actividad →</a></p>
+    </div>
+<%- include('partials/foot') %>

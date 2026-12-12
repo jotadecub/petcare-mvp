@@ -1,0 +1,20 @@
+{
+  "name": "petcare-cimitarra",
+  "version": "1.0.0",
+  "description": "PetCare Cimitarra - MVP: solicitudes de atención veterinaria para mascotas y animales de finca",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0"
+  }
+}

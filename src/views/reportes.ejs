@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <dl class="stats">
+        <div class="card stat">
+          <dt class="stat__label">Abiertas</dt>
+          <dd class="stat__value"><%= open %></dd>
+        </div>
+        <div class="card stat">
+          <dt class="stat__label">Atendidas por ti (mes)</dt>
+          <dd class="stat__value"><%= attendedMonth %></dd>
+        </div>
+        <div class="card stat">
+          <dt class="stat__label">Urgentes</dt>
+          <dd class="stat__value"><%= urgent %></dd>
+        </div>
+      </dl>
+      <section class="card chart" aria-labelledby="titulo-grafico">
+        <h2 class="chart__title" id="titulo-grafico">Atenciones tuyas · últimas 7 semanas</h2>
+        <div class="chart__bars" role="img" aria-label="Atenciones por semana, de la más antigua a la actual: <%= bars.map(function (b) { return b.n; }).join(', ') %>">
+          <% bars.forEach(function (b) { %><span class="chart__bar" style="--h: <%= b.h %>px"></span><% }) %>
+        </div>
+        <p class="caption"><%= total === 0 ? 'Aún no has registrado atenciones.' : plural(total, 'atención registrada', 'atenciones registradas') + ' en el periodo.' %></p>
+      </section>
+    </div>
+<%- include('partials/foot') %>

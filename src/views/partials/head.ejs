@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2F4B7C">
+  <title><%= title %> · PetCare Cimitarra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="navbar">
+    <div class="navbar__inner">
+      <div class="navbar__left">
+        <% if (back) { %>
+        <a class="navbar__action navbar__back" href="<%= back %>" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <% } %>
+        <h1 class="navbar__title"><%= navbarTitle %></h1>
+      </div>
+      <% if (navAction === 'add-animal') { %>
+      <a class="navbar__action" href="/animales/nuevo" aria-label="Agregar animal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      <% } else if (navAction === 'logout') { %>
+      <form action="/salir" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="navbar__logout" type="submit">Salir</button>
+      </form>
+      <% } %>
+    </div>
+  </header>
+
+  <main id="contenido" class="container <%= containerClass %>">
+    <% if (flash) { %>
+    <p class="flash flash--<%= flash.type %>" role="status"><%= flash.text %></p>
+    <% } %>

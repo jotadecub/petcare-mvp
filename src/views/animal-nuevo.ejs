@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+    <form class="form" action="/animales" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2 class="title-h2">Registrar animal</h2>
+      <div class="field">
+        <label class="field__label" for="nombre">Nombre o descripción</label>
+        <input class="input<%= errors.name ? ' input--error' : '' %>" id="nombre" name="name" type="text" maxlength="60" placeholder="Ej: Firulais, Lote 40 novillos" required value="<%= values.name || '' %>">
+        <%- include('partials/field-error', { errors, name: 'name' }) %>
+      </div>
+      <div class="field">
+        <label class="field__label" for="tipo">Tipo</label>
+        <select class="input" id="tipo" name="kind">
+          <% Object.keys(KINDS).forEach(function (k) { %>
+          <option value="<%= k %>" <%= values.kind === k ? 'selected' : '' %>><%= KINDS[k] %></option>
+          <% }) %>
+        </select>
+        <%- include('partials/field-error', { errors, name: 'kind' }) %>
+      </div>
+      <div class="field">
+        <label class="field__label" for="ubicacion">¿Dónde está?</label>
+        <select class="input" id="ubicacion" name="location">
+          <% Object.keys(LOCATIONS).forEach(function (k) { %>
+          <option value="<%= k %>" <%= values.location === k ? 'selected' : '' %>><%= LOCATIONS[k] %></option>
+          <% }) %>
+        </select>
+        <%- include('partials/field-error', { errors, name: 'location' }) %>
+      </div>
+      <div class="field">
+        <label class="field__label" for="lugar">Vereda, finca o barrio (opcional)</label>
+        <input class="input<%= errors.place_detail ? ' input--error' : '' %>" id="lugar" name="place_detail" type="text" maxlength="80" placeholder="Ej: Finca La Esperanza" value="<%= values.place_detail || '' %>">
+        <%- include('partials/field-error', { errors, name: 'place_detail' }) %>
+      </div>
+      <div class="field">
+        <label class="field__label" for="notas">Notas (opcional)</label>
+        <textarea class="input<%= errors.notes ? ' input--error' : '' %>" id="notas" name="notes" rows="2" maxlength="200" placeholder="Ej: 3 años, vacunado en marzo"><%= values.notes || '' %></textarea>
+        <%- include('partials/field-error', { errors, name: 'notes' }) %>
+      </div>
+      <div><button class="btn btn--primary" type="submit">Guardar animal</button></div>
+    </form>
+<%- include('partials/foot') %>

@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+    <div class="stack stack--lg">
+      <p class="caption"><%= kindLabel(animal.kind) %> · <%= placeLabel(animal.location, animal.place_detail) %><%= animal.notes ? ' · ' + animal.notes : '' %></p>
+      <% if (treatments.length === 0) { %>
+      <p class="card card--stack card__text">Este animal aún no tiene atenciones registradas.</p>
+      <% } else { %>
+      <ol class="card-list">
+        <% treatments.forEach(function (t) { %>
+        <li class="card card--stack">
+          <time class="card__date" datetime="<%= t.attended_at %>"><%= fmtDate(t.attended_at) %></time>
+          <p class="card__text"><%= t.summary %></p>
+          <p class="card__meta"><%= t.vet_name %><%= t.treatment ? ' · ' + t.treatment : '' %></p>
+        </li>
+        <% }) %>
+      </ol>
+      <% } %>
+      <div><a class="btn btn--secondary" href="/solicitudes/nueva?animal=<%= animal.id %>">Publicar nueva solicitud</a></div>
+    </div>
+<%- include('partials/foot') %>
